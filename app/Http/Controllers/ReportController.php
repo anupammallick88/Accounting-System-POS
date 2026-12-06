@@ -2112,7 +2112,7 @@ class ReportController extends Controller
 
         $business_id = $request->session()->get('user.business_id');
         if ($request->ajax()) {
-            $supplier_id = $request->get('supplier_id', null);
+            $supplier_id = (int) $request->get('supplier_id', null);
             $contact_filter1 = !empty($supplier_id) ? "AND t.contact_id=$supplier_id" : '';
             $contact_filter2 = !empty($supplier_id) ? "AND transactions.contact_id=$supplier_id" : '';
 
@@ -2234,7 +2234,7 @@ class ReportController extends Controller
 
         $payment_types = $this->transactionUtil->payment_types(null, true, $business_id);
         if ($request->ajax()) {
-            $customer_id = $request->get('supplier_id', null);
+            $customer_id = (int) $request->get('supplier_id', null);
             $contact_filter1 = !empty($customer_id) ? "AND t.contact_id=$customer_id" : '';
             $contact_filter2 = !empty($customer_id) ? "AND transactions.contact_id=$customer_id" : '';
 
